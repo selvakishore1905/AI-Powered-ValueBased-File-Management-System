@@ -30,7 +30,7 @@ from processing import (
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
-UPLOAD_DIR        = os.path.join(os.path.dirname(__file__), "uploaded_files")
+UPLOAD_DIR        = os.getenv("UPLOAD_DIR", os.path.join(os.path.dirname(__file__), "uploaded_files"))
 EMBED_MODEL_NAME  = "all-MiniLM-L6-v2"
 SIMILARITY_THRESH = 0.85
 IMAGE_TYPES       = {"jpg", "jpeg", "png", "bmp", "gif", "webp", "tiff"}
@@ -64,9 +64,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+origins_env = os.getenv("CORS_ORIGINS")
+if origins_env:
+    allow_origins = [origin.strip() for origin in origins_env.split(",")]
+else:
+    allow_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
