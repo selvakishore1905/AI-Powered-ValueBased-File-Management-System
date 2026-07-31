@@ -1,14 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --dark-bg:      #161616;
+    --dark-surface: #1e1e1e;
+    --dark-raised:  #232323;
+    --shadow-dark:  #0a0a0a;
+    --shadow-light: #282828;
+    --cyan-glow:    #00e5ff;
+    --coral-glow:   #ff5252;
+  }
+
   body {
     margin: 0;
-    font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-    background-color: #030712;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-color: var(--dark-bg);
+    color: #d0d0d0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -16,4 +27,441 @@
   * {
     box-sizing: border-box;
   }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00e5ff44;
+  }
+}
+
+@layer components {
+  /* ── Neumorphic base surface ─────────────────────────────── */
+  .neum {
+    background: #1e1e1e;
+    box-shadow: 6px 6px 14px #0a0a0a, -6px -6px 14px #2a2a2a;
+    border-radius: 16px;
+  }
+
+  .neum-sm {
+    background: #1e1e1e;
+    box-shadow: 3px 3px 8px #0a0a0a, -3px -3px 8px #2a2a2a;
+    border-radius: 10px;
+  }
+
+  .neum-inset {
+    background: #1a1a1a;
+    box-shadow: inset 4px 4px 10px #0a0a0a, inset -4px -4px 10px #282828;
+    border-radius: 12px;
+  }
+
+  /* ── Neumorphic button base ──────────────────────────────── */
+  .neum-btn {
+    background: #1e1e1e;
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a;
+    border-radius: 12px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    border: none;
+    color: #a0a0a0;
+  }
+  .neum-btn:hover {
+    box-shadow: 7px 7px 16px #080808, -7px -7px 16px #2e2e2e;
+    color: #d0d0d0;
+  }
+  .neum-btn:active {
+    box-shadow: inset 3px 3px 8px #0a0a0a, inset -3px -3px 8px #282828;
+  }
+
+  /* ── Cyan glow button ────────────────────────────────────── */
+  .neum-btn-cyan {
+    background: #1e1e1e;
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a, 0 0 16px rgba(0,229,255,0.2);
+    border: 1px solid rgba(0,229,255,0.15);
+    color: #00e5ff;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .neum-btn-cyan:hover {
+    box-shadow: 7px 7px 16px #080808, -7px -7px 16px #2e2e2e, 0 0 24px rgba(0,229,255,0.4);
+    border-color: rgba(0,229,255,0.3);
+    color: #4df9ff;
+  }
+  .neum-btn-cyan:active {
+    box-shadow: inset 3px 3px 8px #0a0a0a, inset -3px -3px 8px #282828, 0 0 16px rgba(0,229,255,0.3);
+  }
+
+  /* ── Coral glow button ───────────────────────────────────── */
+  .neum-btn-coral {
+    background: #1e1e1e;
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a, 0 0 16px rgba(255,82,82,0.2);
+    border: 1px solid rgba(255,82,82,0.15);
+    color: #ff5252;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .neum-btn-coral:hover {
+    box-shadow: 7px 7px 16px #080808, -7px -7px 16px #2e2e2e, 0 0 24px rgba(255,82,82,0.4);
+    color: #ff7070;
+  }
+
+  /* ── Toggle switch ───────────────────────────────────────── */
+  .neum-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 64px;
+    height: 28px;
+    background: #1a1a1a;
+    border-radius: 14px;
+    box-shadow: inset 3px 3px 7px #0a0a0a, inset -3px -3px 7px #282828;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .neum-toggle::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    background: #2e2e2e;
+    border-radius: 50%;
+    box-shadow: 3px 3px 6px #0a0a0a, -2px -2px 5px #323232;
+    transition: all 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+  }
+  .neum-toggle.on {
+    box-shadow: inset 3px 3px 7px #0a0a0a, inset -3px -3px 7px #282828, 0 0 10px rgba(0,229,255,0.2);
+  }
+  .neum-toggle.on::after {
+    left: calc(100% - 24px);
+    background: #00e5ff;
+    box-shadow: 0 0 10px rgba(0,229,255,0.8), 3px 3px 6px #0a0a0a;
+  }
+  .neum-toggle.off::after {
+    background: #ff5252;
+    box-shadow: 0 0 8px rgba(255,82,82,0.6), 3px 3px 6px #0a0a0a;
+    left: 4px;
+  }
+
+  /* ── Slider ──────────────────────────────────────────────── */
+  .neum-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #1a1a1a;
+    box-shadow: inset 2px 2px 5px #0a0a0a, inset -2px -2px 5px #282828;
+    outline: none;
+    cursor: pointer;
+  }
+  .neum-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 10px rgba(0,229,255,0.7), 2px 2px 5px #0a0a0a;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+  }
+  .neum-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 18px rgba(0,229,255,1), 2px 2px 5px #0a0a0a;
+  }
+
+  /* ── Input ───────────────────────────────────────────────── */
+  .neum-input {
+    background: #1a1a1a;
+    box-shadow: inset 3px 3px 8px #0a0a0a, inset -3px -3px 8px #282828;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #b0b0b0;
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .neum-input::placeholder {
+    color: #505050;
+  }
+  .neum-input:focus {
+    border-color: rgba(0,229,255,0.3);
+    box-shadow: inset 3px 3px 8px #0a0a0a, inset -3px -3px 8px #282828, 0 0 12px rgba(0,229,255,0.15);
+    color: #d0d0d0;
+  }
+
+  /* ── Select ──────────────────────────────────────────────── */
+  .neum-select {
+    background: #1a1a1a url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23606060' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e") no-repeat right 10px center / 14px;
+    box-shadow: inset 3px 3px 8px #0a0a0a, inset -3px -3px 8px #282828;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #b0b0b0;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .neum-select:focus {
+    border-color: rgba(0,229,255,0.3);
+  }
+
+  /* ── Power button ────────────────────────────────────────── */
+  .power-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1e1e1e;
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    position: relative;
+  }
+  .power-btn:hover {
+    box-shadow: 7px 7px 16px #080808, -7px -7px 16px #2e2e2e;
+  }
+  .power-btn.active {
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a, 0 0 20px rgba(0,229,255,0.5);
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+  .power-btn.active svg {
+    color: #00e5ff;
+    filter: drop-shadow(0 0 6px rgba(0,229,255,0.8));
+  }
+  .power-btn svg {
+    color: #585858;
+    transition: all 0.2s ease;
+  }
+
+  /* ── Knob dial ───────────────────────────────────────────── */
+  .knob {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2a2a2a, #141414);
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a, inset 1px 1px 3px #333, inset -1px -1px 3px #0a0a0a;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .knob::after {
+    content: '';
+    width: 4px;
+    height: 18px;
+    background: linear-gradient(to bottom, #00e5ff, transparent);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 6px rgba(0,229,255,0.6);
+  }
+
+  /* ── Icon button (square) ────────────────────────────────── */
+  .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #1e1e1e;
+    box-shadow: 5px 5px 12px #0a0a0a, -5px -5px 12px #2a2a2a;
+    color: #606060;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover {
+    box-shadow: 7px 7px 16px #080808, -7px -7px 16px #2e2e2e;
+    color: #909090;
+  }
+  .icon-btn:active {
+    box-shadow: inset 3px 3px 7px #0a0a0a, inset -3px -3px 7px #282828;
+  }
+
+  /* ── Badge pill ──────────────────────────────────────────── */
+  .badge-cyan {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: #00e5ff;
+    text-shadow: 0 0 8px rgba(0,229,255,0.5);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .badge-coral {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,82,82,0.08);
+    border: 1px solid rgba(255,82,82,0.2);
+    color: #ff5252;
+    text-shadow: 0 0 8px rgba(255,82,82,0.5);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Score pill ──────────────────────────────────────────── */
+  .score-high {
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.25);
+    color: #00e5ff;
+    box-shadow: 0 0 8px rgba(0,229,255,0.2);
+  }
+  .score-mid {
+    background: rgba(255,180,0,0.1);
+    border: 1px solid rgba(255,180,0,0.25);
+    color: #ffb400;
+    box-shadow: 0 0 8px rgba(255,180,0,0.2);
+  }
+  .score-low {
+    background: rgba(255,82,82,0.1);
+    border: 1px solid rgba(255,82,82,0.25);
+    color: #ff5252;
+    box-shadow: 0 0 8px rgba(255,82,82,0.2);
+  }
+
+  /* ── Table row hover ─────────────────────────────────────── */
+  .table-row-hover:hover {
+    background: rgba(0,229,255,0.03);
+  }
+
+  /* ── Divider line glow ───────────────────────────────────── */
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0,229,255,0.2), transparent);
+  }
+
+  /* ── Section title ───────────────────────────────────────── */
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, #d0d0d0, #808080);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Glow text ───────────────────────────────────────────── */
+  .text-glow-cyan {
+    color: #00e5ff;
+    text-shadow: 0 0 10px rgba(0,229,255,0.6);
+  }
+  .text-glow-coral {
+    color: #ff5252;
+    text-shadow: 0 0 10px rgba(255,82,82,0.6);
+  }
+
+  /* ── Checkbox custom ─────────────────────────────────────── */
+  .neum-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: #1a1a1a;
+    box-shadow: inset 2px 2px 5px #0a0a0a, inset -2px -2px 5px #282828;
+    border: 1px solid #2a2a2a;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .neum-checkbox:checked {
+    background: rgba(0,229,255,0.15);
+    border-color: rgba(0,229,255,0.4);
+    box-shadow: inset 2px 2px 5px #0a0a0a, inset -2px -2px 5px #282828, 0 0 8px rgba(0,229,255,0.3);
+  }
+  .neum-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 6px;
+    height: 10px;
+    border: 2px solid #00e5ff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+
+  /* ── Radio custom ────────────────────────────────────────── */
+  .neum-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    box-shadow: inset 2px 2px 5px #0a0a0a, inset -2px -2px 5px #282828;
+    border: 1px solid #2a2a2a;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .neum-radio:checked {
+    border-color: rgba(0,229,255,0.4);
+    box-shadow: inset 2px 2px 5px #0a0a0a, inset -2px -2px 5px #282828, 0 0 8px rgba(0,229,255,0.3);
+  }
+  .neum-radio:checked::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 6px rgba(0,229,255,0.8);
+  }
+}
+
+/* ── Spinner animation ─────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin 4s linear infinite;
+}
+
+/* ── Float animation ───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── Knob ring dots ────────────────────────────────────────── */
+.knob-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
 }
